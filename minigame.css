@@ -1,0 +1,392 @@
+:root {
+    --bg-color: #0c0e12;
+    --card-bg: rgba(21, 26, 35, 0.75);
+    --border-color: rgba(255, 255, 255, 0.08);
+    --text-primary: #f0f2f5;
+    --text-secondary: #8a99ad;
+    
+    /* Cores neon de destaque */
+    --accent-cyan: #00f0ff;
+    --accent-green: #00ff88;
+    --accent-red: #ff3860;
+    --accent-yellow: #ffd12b;
+    
+    /* Brilho de feedback ativo */
+    --glow-color: rgba(0, 240, 255, 0.15);
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    background-color: var(--bg-color);
+    background-image: 
+        radial-gradient(at 0% 0%, rgba(20, 30, 48, 0.5) 0px, transparent 50%),
+        radial-gradient(at 100% 100%, rgba(36, 17, 36, 0.3) 0px, transparent 50%);
+    color: var(--text-primary);
+    font-family: 'Outfit', sans-serif;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+.app-container {
+    width: 100%;
+    max-width: 420px;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+header {
+    text-align: center;
+}
+
+header h1 {
+    font-size: 2.2rem;
+    font-weight: 800;
+    letter-spacing: 2px;
+    background: linear-gradient(135deg, #fff 30%, var(--accent-cyan));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    text-shadow: 0 0 30px rgba(0, 240, 255, 0.2);
+}
+
+header .subtitle {
+    font-size: 0.9rem;
+    color: var(--text-secondary);
+    text-transform: uppercase;
+    letter-spacing: 3px;
+    margin-top: 4px;
+}
+
+header #pause-btn {
+    display: inline-flex;
+    margin: 12px auto 0;
+}
+
+/* Cartão do jogo com efeito de vidro */
+.game-card {
+    background: var(--card-bg);
+    border: 1px solid var(--border-color);
+    border-radius: 24px;
+    padding: 24px;
+    box-shadow: 
+        0 20px 40px rgba(0, 0, 0, 0.4),
+        inset 0 1px 0 rgba(255, 255, 255, 0.05);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    transition: box-shadow 0.3s ease, border-color 0.3s ease;
+}
+
+/* Classes de brilho para os estados do jogo */
+.game-card.success-glow {
+    border-color: rgba(0, 255, 136, 0.4);
+    box-shadow: 
+        0 20px 40px rgba(0, 0, 0, 0.4),
+        0 0 25px rgba(0, 255, 136, 0.2),
+        inset 0 1px 0 rgba(255, 255, 255, 0.05);
+}
+
+.game-card.fail-glow {
+    border-color: rgba(255, 56, 96, 0.4);
+    box-shadow: 
+        0 20px 40px rgba(0, 0, 0, 0.4),
+        0 0 25px rgba(255, 56, 96, 0.2),
+        inset 0 1px 0 rgba(255, 255, 255, 0.05);
+}
+
+/* Barra de configurações */
+.settings-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+    padding-bottom: 16px;
+}
+
+.control-group {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.control-group label {
+    font-size: 0.85rem;
+    color: var(--text-secondary);
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+select {
+    background: rgba(0, 0, 0, 0.3);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    color: white;
+    padding: 6px 12px;
+    border-radius: 8px;
+    font-family: inherit;
+    font-size: 0.85rem;
+    cursor: pointer;
+    outline: none;
+    transition: border-color 0.2s;
+}
+
+select:focus {
+    border-color: var(--accent-cyan);
+}
+
+.btn {
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    color: var(--text-primary);
+    padding: 6px 12px;
+    border-radius: 8px;
+    font-family: inherit;
+    font-size: 0.85rem;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.btn:hover {
+    background: rgba(255, 255, 255, 0.1);
+    border-color: rgba(255, 255, 255, 0.2);
+}
+
+.btn.muted {
+    border-color: rgba(255, 56, 96, 0.3);
+    color: var(--accent-red);
+    background: rgba(255, 56, 96, 0.05);
+}
+
+.btn.paused-active {
+    border-color: rgba(255, 209, 43, 0.4);
+    color: var(--accent-yellow);
+    background: rgba(255, 209, 43, 0.05);
+}
+
+/* Área do Canvas */
+.canvas-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+    padding: 10px 0;
+}
+
+#canvas {
+    display: block;
+    width: 220px;
+    height: 220px;
+    filter: drop-shadow(0 0 15px rgba(0, 240, 255, 0.15));
+    transition: filter 0.3s ease;
+}
+
+.success-glow #canvas {
+    filter: drop-shadow(0 0 15px rgba(0, 255, 136, 0.25));
+}
+
+.fail-glow #canvas {
+    filter: drop-shadow(0 0 15px rgba(255, 56, 96, 0.25));
+}
+
+/* Painel de estatísticas */
+.stats-dashboard {
+    display: grid;
+    grid-template-columns: 1.5fr 1fr 1fr;
+    gap: 12px;
+}
+
+.stat-box {
+    background: rgba(0, 0, 0, 0.2);
+    border: 1px solid rgba(255, 255, 255, 0.04);
+    border-radius: 14px;
+    padding: 12px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.3s ease;
+}
+
+.stat-label {
+    font-size: 0.75rem;
+    color: var(--text-secondary);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 4px;
+    font-weight: 600;
+}
+
+.stat-value {
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 1.8rem;
+    font-weight: bold;
+    color: #fff;
+    line-height: 1;
+}
+
+/* Estilo de estado específico para a caixa de status */
+.status-box {
+    border-left: 3px solid var(--accent-cyan);
+}
+
+.success-glow .status-box {
+    border-left-color: var(--accent-green);
+    background: rgba(0, 255, 136, 0.05);
+}
+
+.fail-glow .status-box {
+    border-left-color: var(--accent-red);
+    background: rgba(255, 56, 96, 0.05);
+}
+
+.status-value.status-text {
+    font-size: 1.1rem;
+    font-family: 'Outfit', sans-serif;
+    letter-spacing: 0.5px;
+    color: var(--accent-cyan);
+    text-align: center;
+    font-weight: 600;
+}
+
+.success-glow .status-value.status-text {
+    color: var(--accent-green);
+}
+
+.fail-glow .status-value.status-text {
+    color: var(--accent-red);
+}
+
+/* Seção do teclado numérico */
+.keypad-container {
+    border-top: 1px solid rgba(255, 255, 255, 0.06);
+    padding-top: 16px;
+    text-align: center;
+}
+
+.keypad-tip {
+    font-size: 0.8rem;
+    color: var(--text-secondary);
+    margin-bottom: 12px;
+}
+
+.virtual-keypad {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12px;
+}
+
+.key-btn {
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 12px;
+    color: var(--text-primary);
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 1.4rem;
+    font-weight: bold;
+    padding: 12px 0;
+    cursor: pointer;
+    transition: all 0.15s ease;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.2);
+}
+
+.key-btn:hover {
+    background: rgba(255, 255, 255, 0.08);
+    border-color: rgba(255, 255, 255, 0.2);
+    transform: translateY(-2px);
+}
+
+.key-btn:active, .key-btn.active {
+    background: var(--accent-cyan);
+    color: var(--bg-color);
+    border-color: var(--accent-cyan);
+    transform: translateY(1px);
+    box-shadow: 0 0 15px rgba(0, 240, 255, 0.4);
+}
+
+/* Acordeão de detalhes das instruções */
+.instructions-section {
+    background: rgba(255, 255, 255, 0.02);
+    border: 1px solid rgba(255, 255, 255, 0.04);
+    border-radius: 16px;
+    overflow: hidden;
+}
+
+details {
+    width: 100%;
+}
+
+summary {
+    padding: 14px 20px;
+    font-weight: 600;
+    font-size: 0.9rem;
+    cursor: pointer;
+    user-select: none;
+    outline: none;
+    color: var(--text-primary);
+    transition: background 0.2s;
+}
+
+summary:hover {
+    background: rgba(255, 255, 255, 0.03);
+}
+
+.details-content {
+    padding: 0 20px 16px;
+    font-size: 0.85rem;
+    color: var(--text-secondary);
+    line-height: 1.5;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.details-content strong {
+    color: var(--text-primary);
+}
+
+/* Seção do rodapé */
+footer {
+    text-align: center;
+    font-size: 0.75rem;
+    color: var(--text-secondary);
+    padding: 10px 0;
+    line-height: 1.4;
+}
+
+footer a {
+    color: var(--accent-cyan);
+    text-decoration: none;
+    transition: text-decoration 0.2s;
+}
+
+footer a:hover {
+    text-decoration: underline;
+}
+
+/* Consultas de mídia para telas com larguras/alturas menores */
+@media (max-width: 360px) {
+    .game-card {
+        padding: 16px;
+    }
+    #canvas {
+        width: 180px;
+        height: 180px;
+    }
+    .key-btn {
+        font-size: 1.2rem;
+        padding: 8px 0;
+    }
+}

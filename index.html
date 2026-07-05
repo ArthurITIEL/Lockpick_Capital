@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <title>Treino Lockpick - Estilo Capital City</title>
+    <meta name="description" content="Treine suas habilidades no minigame de lockpick da Capital City (GTA V RP). Jogue no teclado ou no celular!">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" type="image/png" href="favicon.ico" sizes="32x32" />
+    <link rel="stylesheet" type="text/css" href="minigame.css">
+    <!-- Fontes do Google para tipografia personalizada -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+    <script defer src="minigame.js"></script>
+</head>
+<body>
+    <div class="app-container">
+        <header>
+            <h1>TREINO DE LOCKPICK</h1>
+            <p class="subtitle">Lockpick da Capital City</p>
+            <button id="pause-btn" class="btn">
+                <span class="pause-icon">⏸️</span> Pausar
+            </button>
+        </header>
+
+        <main class="game-card" id="game-card">
+            <!-- Painel de configurações -->
+            <div class="settings-bar">
+                <div class="control-group">
+                    <label for="difficulty">Dificuldade</label>
+                    <select id="difficulty">
+                        <option value="medium" selected>Médio</option>
+                        <option value="hard">Difícil</option>
+                    </select>
+                </div>
+                <div class="control-group">
+                    <button id="sound-toggle" class="btn">
+                        <span class="sound-icon">🔊</span> Som: Ligado
+                    </button>
+                </div>
+            </div>
+
+            <!-- Container do Canvas para estilos e dimensões -->
+            <div class="canvas-container">
+                <canvas id="canvas" width="300" height="300"></canvas>
+            </div>
+
+            <!-- Painel de estatísticas -->
+            <div class="stats-dashboard" id="stats-dashboard">
+                <div class="stat-box status-box">
+                    <span class="stat-label">Status</span>
+                    <span class="stat-value status-text" id="status-text">PRONTO</span>
+                </div>
+                <div class="stat-box">
+                    <span class="stat-label">Streak</span>
+                    <span class="stat-value" id="streak">0</span>
+                </div>
+                <div class="stat-box">
+                    <span class="stat-label">Recorde</span>
+                    <span class="stat-value" id="max-streak">0</span>
+                </div>
+            </div>
+
+            <!-- Teclado virtual / móvel -->
+            <div class="keypad-container">
+                <p class="keypad-tip">Use as teclas 1, 2, 3, 4 do teclado ou clique abaixo:</p>
+                <div class="virtual-keypad">
+                    <button class="key-btn" data-key="1">1</button>
+                    <button class="key-btn" data-key="2">2</button>
+                    <button class="key-btn" data-key="3">3</button>
+                    <button class="key-btn" data-key="4">4</button>
+                </div>
+            </div>
+        </main>
+
+        <!-- Ajuda / Instruções -->
+        <section class="instructions-section">
+            <details>
+                <summary>Como Jogar?</summary>
+                <div class="details-content">
+                    <p>1. Um número de <strong>1 a 4</strong> aparecerá no centro do círculo.</p>
+                    <p>2. A agulha vermelha começará a girar no sentido horário.</p>
+                    <p>3. Pressione a tecla correspondente no teclado (<strong>1, 2, 3 ou 4</strong>) ou clique no botão virtual correspondente assim que a agulha entrar na <strong>zona verde/azul</strong>.</p>
+                    <p>4. Se acertar o tempo e a tecla, você ganha 1 ponto no Streak. Se errar ou demorar muito, o Streak zera.</p>
+                    <hr style="border: 0; border-top: 1px solid rgba(255, 255, 255, 0.08); margin: 10px 0;">
+                    <p>⚙️ <strong>Dificuldades:</strong> O modo <strong>Médio</strong> completa a rotação em 2.16s, enquanto o modo <strong>Difícil</strong> é acelerado e completa a rotação em 1.08s. Ambas têm o mesmo tamanho de zona alvo.</p>
+                    <p>⏸️ <strong>Pausar:</strong> Clique no botão <strong>Pausar</strong> ou pressione a barra de <strong>Espaço</strong> para congelar a rotação e retomar de onde parou a qualquer momento.</p>
+                </div>
+            </details>
+        </section>
+
+        <footer>
+            <p>Criado por <strong>Mineiro</strong>, com base no design e lógica da Lockpick da <strong>Capital City</strong>.</p>
+        </footer>
+    </div>
+</body>
+</html>
